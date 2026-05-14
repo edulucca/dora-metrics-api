@@ -1,0 +1,45 @@
+# catalog-info.yaml — repo myorg/dora-metrics-api
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: openapi-dora-metrics
+  title: API de Métricas
+  description: Contrato para extração de métricas de engenharia (Lead Time, Deployment Frequency).
+  tags: [rest, metrics, platform]
+  annotations:
+    github.com/project-slug: myorg/dora-metrics-api
+spec:
+  type: openapi
+  lifecycle: production
+  owner: group:squad-devex
+  system: devex-platform
+  definition: |
+    openapi: "3.0.0"
+    info:
+      version: 1.0.0
+      title: DORA Metrics API
+    paths:
+      /metrics/dora:
+        get:
+          summary: Retorna as métricas da tribo
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: dora-metrics-api
+  title: DORA Metrics Collector
+  description: Serviço Go que consolida métricas de deploys cruzando dados do GitHub e Jira.
+  tags: [go, metrics]
+  annotations:
+    github.com/project-slug: myorg/dora-metrics-api
+spec:
+  type: service
+  lifecycle: production
+  owner: group:squad-devex
+  system: devex-platform
+  providesApis:
+    - openapi-dora-metrics
+  consumesApis:
+    - asyncapi-deploy-events
